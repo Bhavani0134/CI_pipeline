@@ -1,5 +1,8 @@
 pipeline {
     agent any
+    triggers{
+        githubPush()
+    }
 
     stages {
         stage('Checkout Source Code') {
@@ -12,7 +15,7 @@ pipeline {
         stage('Build & Execute Script') {
             steps {
                 echo 'Running test.py...'
-                bat 'py test.py'
+                bat 'C:/Users/bhava/AppData/Local/Programs/Python/Python314/python.exe test.py'
             }
         }
 
